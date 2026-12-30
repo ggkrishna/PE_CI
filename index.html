@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conflicts of Interest and Misconduct – Authorship and Contributorship Ethics | Dr. Gopi Krishna Guntupalli</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --backdrop: #0f172a;
+      --canvas: #ffffff;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --amber: #d97706;
+      --red: #dc2626;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--backdrop);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-700);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewport {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px 10px;
+      gap: 10px;
+    }
+
+    /* Strict 16:9 Slide Stage */
+    .stage {
+      position: relative;
+      width: min(100%, calc((100vh - 74px) * 16 / 9), 1260px);
+      aspect-ratio: 16 / 9;
+      background-color: var(--canvas);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+
+    body.notes-open .stage {
+      width: min(100%, calc((100vh - 208px) * 16 / 9), 1120px);
+    }
+
+    /* Slide transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--canvas);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Top Progress Bar */
+    .slide-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--slate-200);
+      z-index: 10;
+    }
+
+    .slide-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #14b8a6);
+      transition: width 0.3s ease;
+    }
+
+    /* Unified Chrome (Slides 2–14) */
+    .slide-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 36px 14px;
+      min-height: 0;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .slide-title {
+      font-size: clamp(20px, 2.05vw, 27px);
+      font-weight: 800;
+      color: var(--backdrop);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      height: 36px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+      font-size: 11px;
+      color: var(--slate-500);
+      flex-shrink: 0;
+    }
+
+    .footer-speaker {
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    /* Unified Cards */
+    .card {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .card-white {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .card-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--backdrop);
+      margin: 0 0 6px 0;
+      line-height: 1.25;
+    }
+
+    .card-text {
+      font-size: clamp(12px, 1.0vw, 13.5px);
+      line-height: 1.46;
+      color: var(--slate-600);
+      margin: 0;
+    }
+
+    .card-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: clamp(11.5px, 0.96vw, 13px);
+      line-height: 1.4;
+      color: var(--slate-600);
+    }
+
+    .card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: clamp(11.5px, 0.95vw, 12.8px);
+      line-height: 1.42;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; }
+    .callout-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .callout-red { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .callout-slate { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+
+    /* Tables */
+    .table-wrap {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    table.ethics-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    table.ethics-table thead th {
+      background-color: var(--backdrop);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 11px 18px;
+    }
+
+    table.ethics-table tbody td {
+      padding: 13px 18px;
+      border-top: 1px solid var(--slate-200);
+      font-size: clamp(12px, 1.02vw, 13.6px);
+      line-height: 1.46;
+      color: var(--slate-700);
+      vertical-align: middle;
+    }
+
+    table.ethics-table tbody tr:nth-child(even) td {
+      background-color: var(--slate-50);
+    }
+
+    /* CRediT role tags */
+    .credit-tag {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+    }
+
+    /* Step flow strip */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .step-box {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--teal);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    /* Hero Slides (1 & 15) */
+    .hero-slide {
+      background: radial-gradient(circle at 86% 18%, rgba(13, 148, 136, 0.26), transparent 46%),
+                  radial-gradient(circle at 12% 90%, rgba(20, 184, 166, 0.12), transparent 42%),
+                  linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 36px 48px;
+      justify-content: space-between;
+    }
+
+    .speaker-panel {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .speaker-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .hero-btn:hover { transform: translateY(-1px); }
+    .hero-btn-primary { background-color: var(--teal); border-color: #14b8a6; color: #ffffff; }
+    .hero-btn-primary:hover { background-color: var(--teal-dark); }
+    .hero-btn-secondary { background-color: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #f1f5f9; }
+    .hero-btn-secondary:hover { background-color: rgba(255, 255, 255, 0.16); }
+
+    /* Interactive Verdict Toggle (Slide 6) */
+    .verdict-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px dashed var(--slate-500);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .verdict-btn:hover {
+      background: #e2e8f0;
+      border-color: var(--backdrop);
+    }
+    .verdict-box {
+      display: none;
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .verdict-box.revealed {
+      display: block;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      width: min(100%, 1120px);
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px 18px;
+      color: #e2e8f0;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 126px;
+      overflow-y: auto;
+    }
+    body.notes-open .notes-drawer {
+      display: flex;
+    }
+
+    /* Control bar */
+    .controls {
+      width: min(100%, calc((100vh - 74px) * 16 / 9), 1260px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    body.notes-open .controls {
+      width: min(100%, 1120px);
+    }
+
+    .ctrl-btn {
+      background-color: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) { background-color: #334155; border-color: #475569; }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ctrl-btn.active-toggle {
+      background-color: rgba(13, 148, 136, 0.25);
+      border-color: #14b8a6;
+      color: #99f6e4;
+    }
+    .ctrl-btn-primary { background-color: var(--teal); border-color: #14b8a6; color: #ffffff; }
+    .ctrl-btn-primary:hover:not(:disabled) { background-color: var(--teal-dark); border-color: var(--teal); }
+
+    /* Interactive Checklist */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--slate-700);
+    }
+    .check-row:hover { background-color: #f1f5f9; }
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border: 2px solid #94a3b8;
+      border-radius: 4px;
+      margin-top: 1px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+    }
+    .check-row input[type="checkbox"]::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      transform: scale(0);
+      transition: transform 0.12s ease;
+      box-shadow: inset 1em 1em #ffffff;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .check-row input[type="checkbox"]:checked { background-color: var(--teal); border-color: var(--teal); }
+    .check-row input[type="checkbox"]:checked::before { transform: scale(1); }
+    .check-row input[type="checkbox"]:checked + span { color: var(--slate-500); text-decoration: line-through; }
+
+    /* Interactive Quiz */
+    .quiz-item {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .quiz-q {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-700);
+      line-height: 1.3;
+    }
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quiz-btn {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-btn:hover { background: #e2e8f0; }
+    .quiz-btn.selected-correct { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+    .quiz-btn.selected-wrong { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+    .quiz-feedback {
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    /* Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      padding: 24px 32px;
+    }
+    .overview-modal.open { display: flex; }
+
+    .mini-reset-btn {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+    .mini-reset-btn:hover {
+      background: #e2e8f0;
+      color: var(--backdrop);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="viewport">
+    <div id="stage" class="stage" aria-live="polite">
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 1: TITLE / INTRODUCTION (HERO)                  -->
+      <!-- ===================================================== -->
+      <section class="slide hero-slide active"
+        data-title="Conflicts of Interest and Misconduct – Authorship and Contributorship Ethics"
+        data-notes="Opening hook: Do not start with formal definitions. Ask the room: 'Who deserves to be an author on a paper?' Frame this session around real-world dilemmas in biomedical and interdisciplinary research—linking credit, responsibility, disclosure, and institutional integrity.">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:9999px;background:rgba(13,148,136,0.2);border:1px solid rgba(94,234,212,0.38);color:#99f6e4;font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
+            The Apollo University &bull; Research &amp; Publication Ethics (TAURT102 &middot; Unit 3)
+          </span>
+          <span style="font-size:11.5px;color:#94a3b8;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">15-Slide Talk</span>
+        </div>
+
+        <div style="max-width:940px;">
+          <h1 style="font-size:clamp(28px,3.45vw,44px);font-weight:800;line-height:1.12;letter-spacing:-0.025em;margin:0 0 12px 0;color:#ffffff;">
+            Conflicts of Interest and Misconduct &ndash;<br />
+            <span style="color:#5eead4;">Authorship and Contributorship Ethics</span>
+          </h1>
+          <p style="font-size:clamp(14px,1.35vw,18px);line-height:1.48;color:#cbd5e1;font-weight:400;margin:0 0 18px 0;max-width:740px;">
+            A practical guide to fair credit, accountability, transparent disclosure, and trustworthy scholarly publishing.
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <div class="speaker-panel">
+              <div class="speaker-monogram">GK</div>
+              <div>
+                <div style="font-size:15px;font-weight:700;color:#ffffff;line-height:1.25;">Dr. Gopi Krishna Guntupalli</div>
+                <div style="font-size:12px;color:#cbd5e1;line-height:1.35;">Associate Professor, Dept. of Biomedical Sciences, School of Health Sciences</div>
+                <div style="font-size:11.5px;color:#5eead4;font-weight:600;line-height:1.35;">Convenor, Institutional Research Committee (IRC) &bull; The Apollo University, Chittoor</div>
+              </div>
+            </div>
+
+            <button id="startBtn" type="button" class="hero-btn hero-btn-primary">
+              Start Talk
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span style="padding:5px 13px;border-radius:9999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);font-size:12px;font-weight:500;color:#f1f5f9;">Authorship &amp; CRediT</span>
+            <span style="padding:5px 13px;border-radius:9999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);font-size:12px;font-weight:500;color:#f1f5f9;">Conflicts of Interest</span>
+            <span style="padding:5px 13px;border-radius:9999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);font-size:12px;font-weight:500;color:#f1f5f9;">Research Misconduct &amp; UGC/ORI</span>
+            <span style="padding:5px 13px;border-radius:9999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);font-size:12px;font-weight:500;color:#f1f5f9;">AI &amp; Venue Integrity</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-4" style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);">
+          <span style="font-size:12px;color:#94a3b8;">Shared responsibility across Authors &bull; Reviewers &bull; Editors &bull; Institutions</span>
+          <span style="font-size:12px;color:#94a3b8;">&larr; / &rarr; Navigate &bull; O Overview &bull; N Speaker Notes</span>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 2: WHY PUBLICATION ETHICS MATTERS               -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Why Publication Ethics Matters"
+        data-notes="Emphasize the dual nature of authorship: it confers career credit AND demands personal accountability. Ask scholars: 'If your name is on a paper, can you defend its methods, data integrity, and conclusions in front of a peer-review panel or IRC?'">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:13.33%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Foundation</div>
+              <h2 class="slide-title">Why Publication Ethics Matters</h2>
+            </div>
+            <span class="section-tag">Core Pillars</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;">
+              <div class="card" style="border-top:4px solid var(--teal);justify-content:space-between;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Pillar 01</div>
+                  <h3 class="card-heading" style="font-size:19px;margin-bottom:8px;">Trust</h3>
+                  <p class="card-text">Readers, clinicians, and policymakers rely on published work being honest, transparent, and accurately reported.</p>
+                </div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--slate-200);font-size:11.5px;font-weight:600;color:var(--slate-500);">Foundation of the scholarly record</div>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--backdrop);justify-content:space-between;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--slate-600);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Pillar 02</div>
+                  <h3 class="card-heading" style="font-size:19px;margin-bottom:8px;">Credit</h3>
+                  <p class="card-text">Authorship and citations govern academic recognition, career progression, and who stands behind findings.</p>
+                </div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--slate-200);font-size:11.5px;font-weight:600;color:var(--slate-500);">Contribution + responsibility</div>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--amber);justify-content:space-between;">
+                <div>
+                  <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Pillar 03</div>
+                  <h3 class="card-heading" style="font-size:19px;margin-bottom:8px;">Impact</h3>
+                  <p class="card-text">Flawed or unethical papers can mislead subsequent research, policy, clinical care, and public health.</p>
+                </div>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--slate-200);font-size:11.5px;font-weight:600;color:var(--slate-500);">Real-world consequences</div>
+              </div>
+            </div>
+
+            <div class="callout callout-teal">
+              <strong style="color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Shared Duty</strong>
+              <span>Publication ethics applies equally to <strong>authors</strong>, <strong>reviewers</strong>, <strong>editors</strong>, and <strong>institutions</strong> across the entire research lifecycle.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>2 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 3: AUTHORSHIP: THE FOUR ICMJE CRITERIA          -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Authorship: The Four ICMJE Criteria"
+        data-notes="Stress the word AND: all four ICMJE criteria apply simultaneously. Highlight an important protection for Ph.D. scholars: anyone who meets Criterion 1 MUST be given the opportunity to participate in drafting/revising and final approval—criteria should never be weaponized to exclude junior contributors.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:20%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Authorship</div>
+              <h2 class="slide-title">Authorship: The Four ICMJE Criteria</h2>
+            </div>
+            <span class="section-tag">All 4 Required</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:14px;flex:1;">
+              <div class="card" style="justify-content:center;border-left:4px solid var(--teal);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--teal);color:#ffffff;font-size:12.5px;font-weight:700;">01</span>
+                  <h3 class="card-heading" style="margin:0;">Substantial Contribution</h3>
+                </div>
+                <p class="card-text">Conception/design of the work, OR acquisition, analysis, or interpretation of data.</p>
+              </div>
+
+              <div class="card" style="justify-content:center;border-left:4px solid var(--teal);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--teal);color:#ffffff;font-size:12.5px;font-weight:700;">02</span>
+                  <h3 class="card-heading" style="margin:0;">Manuscript Contribution</h3>
+                </div>
+                <p class="card-text">Drafting the work OR revising it critically for important intellectual content.</p>
+              </div>
+
+              <div class="card" style="justify-content:center;border-left:4px solid var(--teal);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--teal);color:#ffffff;font-size:12.5px;font-weight:700;">03</span>
+                  <h3 class="card-heading" style="margin:0;">Final Approval</h3>
+                </div>
+                <p class="card-text">Approving the final version of the manuscript to be published.</p>
+              </div>
+
+              <div class="card" style="justify-content:center;border-left:4px solid var(--teal);">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--teal);color:#ffffff;font-size:12.5px;font-weight:700;">04</span>
+                  <h3 class="card-heading" style="margin:0;">Accountability</h3>
+                </div>
+                <p class="card-text">Agreeing to be accountable for all aspects of the work and helping resolve accuracy or integrity questions.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-teal">
+              <strong style="color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Key Word: AND</strong>
+              <span><strong>All four criteria must be met.</strong> Authorship is not merely a name on a paper—it is a claim of contribution, responsibility, and accountability.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>3 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 4: NOT AUTOMATICALLY AUTHOR & PATTERNS          -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Who Is NOT Automatically an Author? & Problematic Patterns"
+        data-notes="Ask the audience: 'Which is worse—adding an undeserving senior name (gift/honorary) or omitting a student who actually ran the analysis (ghost)?' Reinforce that academic hierarchy, funding alone, or routine support belong in Acknowledgements unless all four criteria are met.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:26.67%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Authorship</div>
+              <h2 class="slide-title">Who Is NOT Automatically an Author? &amp; Problematic Patterns</h2>
+            </div>
+            <span class="section-tag">Boundaries</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;flex:1;">
+              <div class="card" style="border-top:4px solid var(--amber);">
+                <h3 class="card-heading" style="color:var(--amber);margin-bottom:8px;">Do NOT Automatically Qualify</h3>
+                <ul class="card-list">
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span><strong>HOD / Dean / senior professor:</strong> Position or title alone is not a criterion.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span><strong>Supervision alone:</strong> Oversight does not automatically establish authorship.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span><strong>Funding acquisition alone:</strong> A contributor role, not sufficient by itself.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span><strong>Administrative support / language editing:</strong> Belongs in acknowledgements.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span><strong>Data collection alone:</strong> Must still meet all four ICMJE criteria.</span></li>
+                </ul>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--red);background:#fef2f2;border-color:#fecaca;">
+                <h3 class="card-heading" style="color:var(--red);margin-bottom:8px;">Four Problematic Patterns</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;">
+                  <div class="card-white" style="padding:10px 12px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:3px;">Gift</div>
+                    <p style="font-size:11.5px;color:var(--slate-600);margin:0;line-height:1.35;">Given despite not meeting criteria.</p>
+                  </div>
+                  <div class="card-white" style="padding:10px 12px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:3px;">Guest</div>
+                    <p style="font-size:11.5px;color:var(--slate-600);margin:0;line-height:1.35;">Added to make the list look impressive.</p>
+                  </div>
+                  <div class="card-white" style="padding:10px 12px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:3px;">Honorary</div>
+                    <p style="font-size:11.5px;color:var(--slate-600);margin:0;line-height:1.35;">Based on position, status, or courtesy.</p>
+                  </div>
+                  <div class="card-white" style="padding:10px 12px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:3px;">Ghost</div>
+                    <p style="font-size:11.5px;color:var(--slate-600);margin:0;line-height:1.35;">Qualifying contributor omitted from list.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-red">
+              <strong style="color:var(--red);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Integrity Rule</strong>
+              <span>Both <strong>adding the undeserving</strong> and <strong>omitting the deserving</strong> damage publication integrity.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>4 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 5: AUTHORSHIP VS CONTRIBUTORSHIP & CRediT       -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Authorship vs. Contributorship & Living Agreement"
+        data-notes="Explain how CRediT complements—rather than replaces—ICMJE authorship. In interdisciplinary biomedical, AI, and health data science teams, CRediT makes software engineering, data curation, and formal analysis visible. Emphasize treating authorship as a living agreement agreed at project kickoff, not a last-minute negotiation.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:33.33%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Contributorship</div>
+              <h2 class="slide-title">Authorship vs. Contributorship &amp; Living Agreement</h2>
+            </div>
+            <span class="section-tag">CRediT Taxonomy</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="card" style="border-left:4px solid var(--backdrop);padding:12px 16px;">
+                <div style="font-size:11px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.06em;">Authorship</div>
+                <div style="font-size:16px;font-weight:800;color:var(--backdrop);margin-top:2px;">WHO is responsible</div>
+                <p class="card-text" style="font-size:12px;margin-top:2px;">Identifies who stands behind the integrity of the whole work.</p>
+              </div>
+              <div class="card" style="border-left:4px solid var(--teal);padding:12px 16px;">
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;">Contributorship</div>
+                <div style="font-size:16px;font-weight:800;color:var(--backdrop);margin-top:2px;">WHAT each person did</div>
+                <p class="card-text" style="font-size:12px;margin-top:2px;">Transparently documents specific roles across the project.</p>
+              </div>
+            </div>
+
+            <div class="card" style="padding:12px 16px;">
+              <div style="font-size:11px;font-weight:700;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">14 Standard CRediT Contributor Roles</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="credit-tag">Conceptualization</span>
+                <span class="credit-tag">Methodology</span>
+                <span class="credit-tag">Investigation</span>
+                <span class="credit-tag">Formal analysis</span>
+                <span class="credit-tag">Software</span>
+                <span class="credit-tag">Data curation</span>
+                <span class="credit-tag">Writing &ndash; original draft</span>
+                <span class="credit-tag">Writing &ndash; review &amp; editing</span>
+                <span class="credit-tag">Visualization</span>
+                <span class="credit-tag">Validation</span>
+                <span class="credit-tag">Supervision</span>
+                <span class="credit-tag">Resources</span>
+                <span class="credit-tag">Funding acquisition</span>
+                <span class="credit-tag">Project administration</span>
+              </div>
+            </div>
+
+            <div class="card" style="padding:12px 16px;">
+              <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">6-Step Living Authorship Agreement</div>
+              <div class="step-grid">
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">1. WHO</div><div style="font-size:11px;color:var(--slate-600);">Contributors</div></div>
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">2. WHAT</div><div style="font-size:11px;color:var(--slate-600);">Expected role</div></div>
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">3. AUTHOR?</div><div style="font-size:11px;color:var(--slate-600);">Criteria test</div></div>
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">4. ORDER</div><div style="font-size:11px;color:var(--slate-600);">Provisional</div></div>
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">5. WHO LEADS</div><div style="font-size:11px;color:var(--slate-600);">First / corresp.</div></div>
+                <div class="step-box"><div style="font-size:10px;font-weight:800;color:var(--teal);">6. REVISIT</div><div style="font-size:11px;color:var(--slate-600);">If roles change</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>5 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 6: AUTHORSHIP ROLES & REAL-WORLD SCENARIOS      -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Authorship Roles & Real-World Scenarios"
+        data-notes="Interactive poll: Read each scenario aloud and ask participants to vote before clicking 'Reveal Verdict'. Challenge the common myth in Scenario 2 that biostatisticians or data scientists only belong in Acknowledgements—if they meet all 4 criteria, they earn authorship.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:40%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Applied Ethics</div>
+              <h2 class="slide-title">Authorship Roles &amp; Real-World Scenarios</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="revealAllVerdictsBtn" type="button" class="mini-reset-btn" style="padding:4px 10px;font-size:11px;">Reveal All Verdicts</button>
+              <span class="section-tag">Live Poll</span>
+            </div>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="card" style="border-top:4px solid var(--teal);padding:13px 16px;">
+                <h3 class="card-heading">First Author</h3>
+                <p class="card-text">Often the person with the major intellectual and research contribution. Specific order conventions vary by discipline.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--backdrop);padding:13px 16px;">
+                <h3 class="card-heading">Corresponding Author</h3>
+                <p class="card-text">Coordinates journal communication and submission responsibilities; may or may not be the first author.</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;">
+              <div class="card-white" style="border-top:4px solid var(--amber);justify-content:space-between;">
+                <div>
+                  <div style="font-size:10.5px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scenario 1</div>
+                  <h3 class="card-heading" style="font-size:14px;">The Famous Professor / HOD</h3>
+                  <p class="card-text" style="font-size:12px;">Did not participate, but someone asks to add their name because reputation helps acceptance.</p>
+                </div>
+                <div>
+                  <button type="button" class="verdict-btn" data-verdict-toggle>Click to Reveal Verdict</button>
+                  <div class="verdict-box" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;">
+                    Verdict: Do NOT add; acknowledge or invite real contribution.
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-white" style="border-top:4px solid var(--teal);justify-content:space-between;">
+                <div>
+                  <div style="font-size:10.5px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scenario 2</div>
+                  <h3 class="card-heading" style="font-size:14px;">The Biostatistician / Data Scientist</h3>
+                  <p class="card-text" style="font-size:12px;">Designs &amp; runs analysis, interprets results, critically reviews draft, approves final version, accepts accountability.</p>
+                </div>
+                <div>
+                  <button type="button" class="verdict-btn" data-verdict-toggle>Click to Reveal Verdict</button>
+                  <div class="verdict-box" style="background:#f0fdfa;border:1px solid #99f6e4;color:#0f766e;">
+                    Verdict: AUTHOR (meets all 4 ICMJE criteria).
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-white" style="border-top:4px solid var(--red);justify-content:space-between;">
+                <div>
+                  <div style="font-size:10.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Scenario 3</div>
+                  <h3 class="card-heading" style="font-size:14px;">The Funding Professor</h3>
+                  <p class="card-text" style="font-size:12px;">Obtained the grant only, with no role in design, data, analysis, drafting, approval, or accountability.</p>
+                </div>
+                <div>
+                  <button type="button" class="verdict-btn" data-verdict-toggle>Click to Reveal Verdict</button>
+                  <div class="verdict-box" style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;">
+                    Verdict: NO &mdash; acknowledge funding role transparently.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>6 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 7: CONFLICTS OF INTEREST                        -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Conflicts of Interest: Types & Misconduct Distinction"
+        data-notes="Clarify a frequent misconception: having a conflict of interest is a circumstance, NOT automatically misconduct. What turns a conflict into an integrity breach is hiding it when disclosure is required. Remind scholars: perception matters as much as actual bias.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:46.67%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Conflicts of Interest</div>
+              <h2 class="slide-title">Conflicts of Interest: Types &amp; Misconduct Distinction</h2>
+            </div>
+            <span class="section-tag">Disclose Early</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+              <div class="card" style="border-top:4px solid var(--teal);padding:14px;">
+                <h3 class="card-heading" style="font-size:14px;color:var(--teal);">Financial</h3>
+                <p class="card-text" style="font-size:12px;">Consultancy, grants, investments, or paid relationships.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--teal);padding:14px;">
+                <h3 class="card-heading" style="font-size:14px;color:var(--teal);">Personal</h3>
+                <p class="card-text" style="font-size:12px;">Relationships or circumstances that could affect judgment.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--teal);padding:14px;">
+                <h3 class="card-heading" style="font-size:14px;color:var(--teal);">Professional</h3>
+                <p class="card-text" style="font-size:12px;">Employment, institutional interests, or academic competition.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--teal);padding:14px;">
+                <h3 class="card-heading" style="font-size:14px;color:var(--teal);">Intellectual</h3>
+                <p class="card-text" style="font-size:12px;">Strong commitments, rivalries, or competing theoretical ties.</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;">
+              <div class="card-white" style="border-left:4px solid var(--amber);justify-content:center;">
+                <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Conflict of Interest &ne; Misconduct</div>
+                <h3 class="card-heading">What is a Conflict of Interest?</h3>
+                <p class="card-text">A relationship or interest that may influence—or reasonably be perceived to influence—judgment. Having one is <strong>not automatically misconduct</strong>.</p>
+              </div>
+              <div class="card-white" style="border-left:4px solid var(--red);justify-content:center;">
+                <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Integrity Breach</div>
+                <h3 class="card-heading">When Does It Become Serious?</h3>
+                <p class="card-text"><strong>Deliberately hiding</strong> a required conflict is deceptive and damages trust more than the interest itself, becoming a serious integrity problem.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-amber">
+              <strong style="color:var(--amber);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Rule of Thumb</strong>
+              <span><strong>DISCLOSE &rarr; MANAGE &rarr; DOCUMENT.</strong> Disclosure does not erase a conflict, but lets editors and readers judge fairly.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>7 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 8: RESEARCH MISCONDUCT: CORE DEFINITIONS        -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Research Misconduct: Core Definitions"
+        data-notes="Walk through FFP (Fabrication, Falsification, Plagiarism) under US ORI / COPE, and connect directly to Indian higher-education governance: UGC Academic Integrity Regulations define similarity tiers (0–10%, 10–40%, 40–60%, >60%) adjudicated via Departmental (DAIP) and Institutional (IAIP) panels.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:53.33%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Misconduct</div>
+              <h2 class="slide-title">Research Misconduct: Core Definitions (FFP)</h2>
+            </div>
+            <span class="section-tag" style="color:var(--red);border-color:#fecaca;background:#fef2f2;">US ORI &middot; COPE &middot; UGC Regulations</span>
+          </header>
+
+          <div class="slide-body">
+            <div class="table-wrap">
+              <table class="ethics-table">
+                <thead>
+                  <tr>
+                    <th style="width:24%;">Type</th>
+                    <th style="width:76%;">Standard Definition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--red);">Fabrication</strong></td>
+                    <td>Making up data or results and reporting them as real.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--red);">Falsification</strong></td>
+                    <td>Altering materials, images, data, or processes so the record is inaccurate.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--red);">Plagiarism</strong></td>
+                    <td>Using other people&rsquo;s ideas, words, or results without credit (graded under UGC similarity tiers in Indian universities).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-red">
+              <strong style="color:var(--red);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Consequences</strong>
+              <span>Outcomes include <strong>retraction</strong>, editorial expressions of concern, and institutional sanctions (DAIP / IAIP review, thesis cancellation, or funding debarment).</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>8 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 9: LANDMARK CASES: FABRICATION                  -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Landmark Cases: Fabrication"
+        data-notes="Point out that fabrication happens across disciplines—from stem cell biology (Hwang) to condensed matter physics (Schön) to social psychology (Stapel). The hidden cost isn't just one career: Ph.D. students and labs worldwide lost years chasing phantom results.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:60%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Misconduct &middot; Cases</div>
+              <h2 class="slide-title">Landmark Cases: Fabrication</h2>
+            </div>
+            <span class="section-tag" style="color:var(--red);border-color:#fecaca;background:#fef2f2;">Invented Data</span>
+          </header>
+
+          <div class="slide-body">
+            <div class="table-wrap">
+              <table class="ethics-table">
+                <thead>
+                  <tr>
+                    <th style="width:23%;">Researcher</th>
+                    <th style="width:27%;">Where &amp; When</th>
+                    <th style="width:50%;">What Happened</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Hwang Woo-suk</strong></td>
+                    <td>Seoul National University, 2005</td>
+                    <td><em>Science</em> papers claimed cloned human stem cell lines. An investigation found the data fabricated, and both papers were retracted in 2006.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Jan Hendrik Sch&ouml;n</strong></td>
+                    <td>Bell Labs, 2002</td>
+                    <td>Celebrated physics results in <em>Science</em> and <em>Nature</em> could not be replicated. A committee found misconduct, and many papers were retracted.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Diederik Stapel</strong></td>
+                    <td>Tilburg University, 2011</td>
+                    <td>A social psychologist invented data for years. More than 50 of his papers were retracted.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-slate">
+              <strong style="color:var(--slate-700);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">System Impact</strong>
+              <span>Other laboratories wasted significant time and funding trying to build upon results that never existed.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>9 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 10: LANDMARK CASES: FALSIFICATION               -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Landmark Cases: Falsification"
+        data-notes="For health sciences and biomedical audiences, Wakefield and Anil Potti hit home: falsification directly harms patients and clinical trials. In Potti's case, biostatisticians (Baggerly & Coombes) uncovered the errors through forensic reproducibility checks—reinforcing why transparent code and data curation matter.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:66.67%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Misconduct &middot; Cases</div>
+              <h2 class="slide-title">Landmark Cases: Falsification</h2>
+            </div>
+            <span class="section-tag" style="color:var(--red);border-color:#fecaca;background:#fef2f2;">Altered Data / Images</span>
+          </header>
+
+          <div class="slide-body">
+            <div class="table-wrap">
+              <table class="ethics-table">
+                <thead>
+                  <tr>
+                    <th style="width:23%;">Researcher</th>
+                    <th style="width:27%;">Where &amp; When</th>
+                    <th style="width:50%;">What Happened</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Andrew Wakefield</strong></td>
+                    <td><em>The Lancet</em>, 1998</td>
+                    <td>Paper linked the MMR vaccine to autism. Patient data were misreported; retracted in 2010. Vaccine confidence fell and measles returned.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Haruko Obokata</strong></td>
+                    <td>RIKEN, Japan, 2014</td>
+                    <td>Two <em>Nature</em> papers on &ldquo;STAP&rdquo; stem cells used manipulated images and could not be reproduced. Both were retracted within months.</td>
+                  </tr>
+                  <tr>
+                    <td><strong style="color:var(--backdrop);">Anil Potti</strong></td>
+                    <td>Duke University, 2010</td>
+                    <td>Genomic tests meant to guide cancer treatment rested on flawed and manipulated data. Patient trials were suspended and papers retracted.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-amber">
+              <strong style="color:var(--amber);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Public Harm</strong>
+              <span>Falsified research harms patients and public health—not just the record. <em>Verify specifics and current retraction counts in the Retraction Watch Database before citing.</em></span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>10 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 11: OTHER BREACHES & PUBLISH OR PERISH          -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Other Ethical Breaches & 'Publish or Perish' Pressure"
+        data-notes="Use 'publication pollution' as a teaching metaphor: when metrics (paper counts, rankings) become the target, incentives push toward salami slicing and redundant papers. Remind scholars: incentives explain risk, never excuse misconduct.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:73.33%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Incentives &amp; Breaches</div>
+              <h2 class="slide-title">Other Ethical Breaches &amp; &ldquo;Publish or Perish&rdquo; Pressure</h2>
+            </div>
+            <span class="section-tag">Signal vs. Noise</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12px;flex:1;">
+              <div class="card" style="border-top:4px solid var(--amber);justify-content:center;">
+                <h3 class="card-heading">Duplicate / Redundant Submission</h3>
+                <p class="card-text">Sending the same work to more than one journal simultaneously, or publishing it twice.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--amber);justify-content:center;">
+                <h3 class="card-heading">Salami Slicing</h3>
+                <p class="card-text">Splitting one study into several thin papers to inflate publication output.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--amber);justify-content:center;">
+                <h3 class="card-heading">Text Recycling</h3>
+                <p class="card-text">Reusing your own earlier text without disclosure or citation; ask the editor when unsure.</p>
+              </div>
+              <div class="card" style="border-top:4px solid var(--amber);justify-content:center;">
+                <h3 class="card-heading">Citation Manipulation</h3>
+                <p class="card-text">Citing to inflate metrics for a person or journal rather than to support the work.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-slate" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <div>
+                <strong style="color:var(--backdrop);font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;">Incentive Risk &amp; &ldquo;Publication Pollution&rdquo;:</strong>
+                Pressure for counts, rankings, and grants drives incremental work and low diligence.
+              </div>
+              <div style="display:flex;gap:6px;font-size:11px;font-weight:700;">
+                <span style="padding:3px 8px;border-radius:9999px;background:#ccfbf1;color:#0f766e;">High Signal</span>
+                <span style="padding:3px 8px;border-radius:9999px;background:#fef3c7;color:#92400e;">Mixed</span>
+                <span style="padding:3px 8px;border-radius:9999px;background:#fee2e2;color:#991b1b;">High-Risk Noise</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>11 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 12: PREDATORY JOURNALS                          -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Predatory Journals: Red Flags vs. Verification Checks"
+        data-notes="Note an important nuance: charging an Article Processing Charge (APC) does NOT by itself make a journal predatory—reputable Open Access journals charge APCs too. Always verify indexing independently in PubMed/MEDLINE, Scopus, Web of Science, or DOAJ, and check with your supervisor or IRC before paying fees.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:80%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Venue Integrity</div>
+              <h2 class="slide-title">Predatory Journals: Red Flags vs. Verification Checks</h2>
+            </div>
+            <span class="section-tag">Independent Checks</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;">
+              <div class="card" style="border-top:4px solid var(--red);background:#fef2f2;border-color:#fecaca;">
+                <h3 class="card-heading" style="color:var(--red);margin-bottom:10px;font-size:16px;">Red Flags to Watch For</h3>
+                <ul class="card-list" style="gap:10px;">
+                  <li><span style="color:var(--red);font-weight:800;">&#10005;</span><span>Claims peer review but provides little evidence</span></li>
+                  <li><span style="color:var(--red);font-weight:800;">&#10005;</span><span>Mimics established journal names</span></li>
+                  <li><span style="color:var(--red);font-weight:800;">&#10005;</span><span>Misrepresents affiliations, memberships, or indexing</span></li>
+                  <li><span style="color:var(--red);font-weight:800;">&#10005;</span><span>Aggressive or misleading email solicitations</span></li>
+                  <li><span style="color:var(--red);font-weight:800;">&#10005;</span><span>Unclear or opaque editorial board and fees</span></li>
+                </ul>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--teal);background:#f0fdfa;border-color:#99f6e4;">
+                <h3 class="card-heading" style="color:var(--teal);margin-bottom:10px;font-size:16px;">What to Check Independently</h3>
+                <ul class="card-list" style="gap:10px;">
+                  <li><span style="color:var(--teal);font-weight:800;">&#10003;</span><span>Journal identity and publisher legitimacy</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&#10003;</span><span>Editorial board members and real affiliations</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&#10003;</span><span>Indexing claims (verify in PubMed, Scopus, WoS, DOAJ)</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&#10003;</span><span>Archiving, correction, and retraction policies</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&#10003;</span><span>Transparent Article Processing Charges (APCs)</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-slate">
+              <strong style="color:var(--slate-700);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Caution</strong>
+              <span>Do not judge a journal solely by its title, website design, impact-factor claim, or invitation email—verify against authoritative sources and institutional guidance.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>12 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 13: TRANSPARENCY, AI TOOLS & RETRACTIONS        -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Transparency, AI Tools & Retractions"
+        data-notes="On AI tools (ICMJE 2026): AI can assist drafting, coding, or literature structuring, but it CANNOT accept accountability for accuracy, integrity, or originality. Also warn reviewers: uploading an unpublished manuscript to a public cloud LLM breaches peer-review confidentiality!">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:86.67%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Disclosure &amp; Correction</div>
+              <h2 class="slide-title">Transparency, AI Tools &amp; Retractions</h2>
+            </div>
+            <span class="section-tag">COPE &amp; ICMJE (2026)</span>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;">
+              <div class="card" style="border-top:4px solid var(--teal);">
+                <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">01 &middot; Disclosure</div>
+                <h3 class="card-heading" style="font-size:16px;margin-bottom:8px;">Transparency</h3>
+                <ul class="card-list">
+                  <li><span style="color:var(--teal);font-weight:800;">&bull;</span><span><strong>Funding:</strong> Name every funder and role.</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&bull;</span><span><strong>Competing interests:</strong> Financial or personal ties.</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&bull;</span><span><strong>Approvals:</strong> Ethics review &amp; informed consent.</span></li>
+                  <li><span style="color:var(--teal);font-weight:800;">&bull;</span><span><strong>Methods &amp; data:</strong> Report fully and share where able.</span></li>
+                </ul>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--backdrop);">
+                <div style="font-size:11px;font-weight:700;color:var(--slate-600);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">02 &middot; Emerging Tools</div>
+                <h3 class="card-heading" style="font-size:16px;margin-bottom:8px;">AI Tools</h3>
+                <ul class="card-list">
+                  <li><span style="color:var(--backdrop);font-weight:800;">&bull;</span><span><strong>Not an author:</strong> Cannot take accountability.</span></li>
+                  <li><span style="color:var(--backdrop);font-weight:800;">&bull;</span><span><strong>Authors:</strong> Disclose AI use and verify every claim, reference &amp; figure.</span></li>
+                  <li><span style="color:var(--backdrop);font-weight:800;">&bull;</span><span><strong>Reviewers:</strong> Protect confidentiality; do not upload unpublished work without permission.</span></li>
+                </ul>
+              </div>
+
+              <div class="card" style="border-top:4px solid var(--amber);">
+                <div style="font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">03 &middot; Self-Correction</div>
+                <h3 class="card-heading" style="font-size:16px;margin-bottom:8px;">Retractions</h3>
+                <ul class="card-list">
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span>Signals that a paper should not be relied upon as trustworthy.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span>Legacy citations can persist after retraction without warning.</span></li>
+                  <li><span style="color:var(--amber);font-weight:800;">&bull;</span><span>Always verify current status in the <strong>Retraction Watch Database</strong>.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout callout-teal">
+              <strong style="color:var(--teal);text-transform:uppercase;font-size:11px;letter-spacing:0.06em;white-space:nowrap;">Journal Policy</strong>
+              <span>Rules vary across publishers—always read the target journal&rsquo;s current instructions for authors before submitting.</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>13 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 14: INTERACTIVE CHECKLIST & EXIT QUIZ           -->
+      <!-- ===================================================== -->
+      <section class="slide"
+        data-title="Interactive Pre-Submission Checklist & Exit Quiz"
+        data-notes="Run the 5-question exit quiz live with the room—if short on time, focus on Questions 1, 3, and 5 and invite one scholar to justify each answer before clicking. Use the Reset button to clear between batches.">
+        <div class="slide-progress-track"><div class="slide-progress-fill" style="width:93.33%;"></div></div>
+        <div class="slide-inner">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">Practice &amp; Readiness</div>
+              <h2 class="slide-title">Pre-Submission Checklist &amp; Exit Quiz</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="resetInteractiveBtn" type="button" class="mini-reset-btn" style="padding:4px 10px;font-size:11px;">Reset Slide</button>
+              <span class="section-tag">Interactive</span>
+            </div>
+          </header>
+
+          <div class="slide-body">
+            <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;flex:1;">
+              <!-- Left: 5-Step Checklist -->
+              <div class="card" style="padding:14px 16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <h3 class="card-heading" style="margin:0;font-size:14.5px;">5-Step Pre-Submission Checklist</h3>
+                  <span id="checklistBadge" style="font-size:11px;font-weight:700;color:var(--teal);background:#f0fdfa;border:1px solid #99f6e4;padding:2px 8px;border-radius:9999px;">0 / 5</span>
+                </div>
+                <div style="height:5px;width:100%;background:var(--slate-200);border-radius:9999px;overflow:hidden;margin-bottom:8px;">
+                  <div id="checklistBar" style="height:100%;width:0%;background:var(--teal);transition:width 0.25s ease;"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:2px;">
+                  <label class="check-row"><input type="checkbox" class="checklist-input" /><span><strong>1.</strong> Agree authorship, roles &amp; order early.</span></label>
+                  <label class="check-row"><input type="checkbox" class="checklist-input" /><span><strong>2.</strong> Audit data, images &amp; references against sources.</span></label>
+                  <label class="check-row"><input type="checkbox" class="checklist-input" /><span><strong>3.</strong> Credit sources, document AI use &amp; run similarity check.</span></label>
+                  <label class="check-row"><input type="checkbox" class="checklist-input" /><span><strong>4.</strong> Submit to one journal at a time &amp; disclose related work.</span></label>
+                  <label class="check-row"><input type="checkbox" class="checklist-input" /><span><strong>5.</strong> Declare funding, conflicts, approvals &amp; AI use.</span></label>
+                </div>
+              </div>
+
+              <!-- Right: 5-Question Exit Quiz -->
+              <div class="card" style="padding:14px 16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <h3 class="card-heading" style="margin:0;font-size:14.5px;">5-Question True / False Exit Quiz</h3>
+                  <span id="quizScore" style="font-size:11px;font-weight:700;color:var(--backdrop);background:#e2e8f0;padding:2px 8px;border-radius:9999px;">Score: 0 / 5</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;flex:1;justify-content:space-between;">
+                  <div class="quiz-item" data-answer="false">
+                    <div class="quiz-q">1. A supervisor automatically qualifies as an author.</div>
+                    <div class="quiz-actions">
+                      <button type="button" class="quiz-btn" data-choice="true">True</button>
+                      <button type="button" class="quiz-btn" data-choice="false">False</button>
+                      <span class="quiz-feedback"></span>
+                    </div>
+                  </div>
+                  <div class="quiz-item" data-answer="false">
+                    <div class="quiz-q">2. Funding alone automatically qualifies for authorship.</div>
+                    <div class="quiz-actions">
+                      <button type="button" class="quiz-btn" data-choice="true">True</button>
+                      <button type="button" class="quiz-btn" data-choice="false">False</button>
+                      <span class="quiz-feedback"></span>
+                    </div>
+                  </div>
+                  <div class="quiz-item" data-answer="true">
+                    <div class="quiz-q">3. A qualifying contributor should have an opportunity to review &amp; approve.</div>
+                    <div class="quiz-actions">
+                      <button type="button" class="quiz-btn" data-choice="true">True</button>
+                      <button type="button" class="quiz-btn" data-choice="false">False</button>
+                      <span class="quiz-feedback"></span>
+                    </div>
+                  </div>
+                  <div class="quiz-item" data-answer="false">
+                    <div class="quiz-q">4. A conflict of interest always means misconduct.</div>
+                    <div class="quiz-actions">
+                      <button type="button" class="quiz-btn" data-choice="true">True</button>
+                      <button type="button" class="quiz-btn" data-choice="false">False</button>
+                      <span class="quiz-feedback"></span>
+                    </div>
+                  </div>
+                  <div class="quiz-item" data-answer="false">
+                    <div class="quiz-q">5. ChatGPT can be listed as an author under ICMJE guidance.</div>
+                    <div class="quiz-actions">
+                      <button type="button" class="quiz-btn" data-choice="true">True</button>
+                      <button type="button" class="quiz-btn" data-choice="false">False</button>
+                      <span class="quiz-feedback"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Conflicts of Interest &amp; Misconduct &middot; Authorship &amp; Contributorship Ethics</span>
+          <span class="footer-speaker">Dr. Gopi Krishna Guntupalli &middot; The Apollo University</span>
+          <span>14 / 15</span>
+        </footer>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- SLIDE 15: THANK YOU / CLOSING (HERO)                  -->
+      <!-- ===================================================== -->
+      <section class="slide hero-slide"
+        data-title="Thank You & Q&A"
+        data-notes="Pause after the closing question: 'Who contributed, who can explain the work, and who will take responsibility?' Invite real-world Q&A from scholars—reminding them to keep any personal dilemmas anonymized.">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:9999px;background:rgba(13,148,136,0.2);border:1px solid rgba(94,234,212,0.38);color:#99f6e4;font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">
+            The Apollo University &bull; Research &amp; Publication Ethics
+          </span>
+          <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">15 / 15</span>
+        </div>
+
+        <div style="max-width:900px;">
+          <h2 style="font-size:clamp(34px,4.2vw,52px);font-weight:800;line-height:1.06;letter-spacing:-0.025em;margin:0 0 14px 0;color:#ffffff;">
+            Thank <span style="color:#5eead4;">You</span> &mdash; Questions &amp; Discussion
+          </h2>
+          <p style="font-size:clamp(16px,1.6vw,21px);line-height:1.45;color:#e2e8f0;font-weight:500;margin:0 0 10px 0;max-width:780px;">
+            &ldquo;The goal of research evaluation should not be to produce more papers. It should be to produce more trustworthy knowledge.&rdquo;
+          </p>
+          <p style="font-size:13.5px;color:#99f6e4;font-weight:500;margin:0 0 22px 0;">
+            Better conversation: &ldquo;Who contributed, who can explain the work, and who will take responsibility?&rdquo;
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+            <div class="speaker-panel">
+              <div class="speaker-monogram">GK</div>
+              <div>
+                <div style="font-size:14.5px;font-weight:700;color:#ffffff;">Dr. Gopi Krishna Guntupalli</div>
+                <div style="font-size:12px;color:#cbd5e1;">Associate Professor, Dept. of Biomedical Sciences &bull; Convenor, IRC</div>
+                <div style="font-size:11.5px;color:#5eead4;font-weight:600;">School of Health Sciences, The Apollo University, Chittoor</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button id="restartBtn" type="button" class="hero-btn hero-btn-primary">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Restart Talk
+              </button>
+              <button id="closingOverviewBtn" type="button" class="hero-btn hero-btn-secondary">
+                Slide Overview
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.16);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:11.5px;color:#cbd5e1;">
+          <span><strong style="color:#5eead4;">ICMJE:</strong> icmje.org/recommendations</span>
+          <span><strong style="color:#5eead4;">CRediT:</strong> credit.niso.org</span>
+          <span><strong style="color:#5eead4;">COPE:</strong> publicationethics.org</span>
+          <span><strong style="color:#5eead4;">US ORI:</strong> ori.hhs.gov</span>
+          <span><strong style="color:#5eead4;">Retraction Watch:</strong> retractiondatabase.org</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Collapsible Speaker Notes Drawer (Hidden by default for clean projection) -->
+    <aside id="notesDrawer" class="notes-drawer" aria-label="Speaker Notes">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#5eead4;">Speaker Notes &bull; Dr. Gopi Krishna Guntupalli</span>
+        <span id="notesSlideLabel" style="font-size:11px;color:#94a3b8;font-weight:600;">Slide 1 / 15</span>
+      </div>
+      <p id="notesContent" style="margin:0;font-size:13px;line-height:1.5;color:#f1f5f9;"></p>
+    </aside>
+
+    <!-- Bottom Navigation Control Bar -->
+    <div class="controls">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button id="overviewBtn" type="button" class="ctrl-btn" title="Slide overview (O)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Overview
+        </button>
+        <button id="notesBtn" type="button" class="ctrl-btn" title="Toggle Speaker Notes (N)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Notes
+        </button>
+        <button id="timerBtn" type="button" class="ctrl-btn" title="Click to Start/Pause talk timer">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timerDisplay">00:00</span>
+        </button>
+        <button id="timerResetBtn" type="button" class="ctrl-btn" title="Reset talk timer" style="padding:6px 9px;">&#8634;</button>
+        <button id="fullscreenBtn" type="button" class="ctrl-btn" title="Toggle fullscreen">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          Fullscreen
+        </button>
+      </div>
+
+      <div id="ctrlTitle" style="font-size:12px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;">
+        Conflicts of Interest and Misconduct &ndash; Authorship and Contributorship Ethics
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="prevBtn" type="button" class="ctrl-btn" aria-label="Previous slide">&larr; Previous</button>
+        <span id="ctrlCounter" style="min-width:52px;text-align:center;font-weight:600;color:#e2e8f0;">1 / 15</span>
+        <button id="nextBtn" type="button" class="ctrl-btn ctrl-btn-primary" aria-label="Next slide">Next &rarr;</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Overview Grid Modal -->
+  <div id="overviewModal" class="overview-modal" role="dialog" aria-modal="true" aria-label="Slide overview">
+    <div style="max-width:1100px;width:100%;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h2 style="margin:0;color:#ffffff;font-size:21px;font-weight:700;">Slide Overview (15 Slides)</h2>
+        <p style="margin:3px 0 0;color:#94a3b8;font-size:12.5px;">Click any slide to jump directly, or press Esc to close.</p>
+      </div>
+      <button id="closeOverview" type="button" class="ctrl-btn">Close (Esc)</button>
+    </div>
+    <div id="overviewGrid" style="max-width:1100px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;overflow-y:auto;padding-bottom:20px;"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const startBtn = document.getElementById('startBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const closingOverviewBtn = document.getElementById('closingOverviewBtn');
+      const ctrlCounter = document.getElementById('ctrlCounter');
+      const ctrlTitle = document.getElementById('ctrlTitle');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const notesBtn = document.getElementById('notesBtn');
+      const notesContent = document.getElementById('notesContent');
+      const notesSlideLabel = document.getElementById('notesSlideLabel');
+      const timerBtn = document.getElementById('timerBtn');
+      const timerResetBtn = document.getElementById('timerResetBtn');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeOverview = document.getElementById('closeOverview');
+      const stage = document.getElementById('stage');
+
+      function render() {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === current);
+        });
+        const title = slides[current].getAttribute('data-title') || '';
+        const notes = slides[current].getAttribute('data-notes') || 'No speaker notes for this slide.';
+        ctrlCounter.textContent = `${current + 1} / ${total}`;
+        ctrlTitle.textContent = title;
+        notesSlideLabel.textContent = `Slide ${current + 1} / ${total}`;
+        notesContent.textContent = notes;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        current = index;
+        render();
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.cssText = `
+            text-align: left;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid ${idx === current ? '#0d9488' : '#334155'};
+            background: ${idx === current ? 'rgba(13, 148, 136, 0.24)' : '#1e293b'};
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+          `;
+          btn.innerHTML = `
+            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:${idx === current ? '#5eead4' : '#94a3b8'};margin-bottom:5px;">
+              Slide ${idx + 1}
+            </div>
+            <div style="font-size:13px;font-weight:600;line-height:1.35;">${title}</div>
+          `;
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function toggleOverview(open) {
+        const shouldOpen = typeof open === 'boolean' ? open : !overviewModal.classList.contains('open');
+        if (shouldOpen) {
+          buildOverview();
+          overviewModal.classList.add('open');
+        } else {
+          overviewModal.classList.remove('open');
+        }
+      }
+
+      function toggleNotes() {
+        const isOpen = document.body.classList.toggle('notes-open');
+        notesBtn.classList.toggle('active-toggle', isOpen);
+      }
+
+      // Talk Timer
+      let elapsedSeconds = 0;
+      let timerInterval = null;
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+      function toggleTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerBtn.classList.remove('active-toggle');
+        } else {
+          timerBtn.classList.add('active-toggle');
+          timerInterval = setInterval(() => {
+            elapsedSeconds += 1;
+            timerDisplay.textContent = formatTime(elapsedSeconds);
+          }, 1000);
+        }
+      }
+      function resetTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        elapsedSeconds = 0;
+        timerDisplay.textContent = '00:00';
+        timerBtn.classList.remove('active-toggle');
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      startBtn?.addEventListener('click', () => goTo(1));
+      restartBtn?.addEventListener('click', () => goTo(0));
+      closingOverviewBtn?.addEventListener('click', () => toggleOverview(true));
+      overviewBtn.addEventListener('click', () => toggleOverview(true));
+      closeOverview.addEventListener('click', () => toggleOverview(false));
+      notesBtn.addEventListener('click', toggleNotes);
+      timerBtn.addEventListener('click', toggleTimer);
+      timerResetBtn.addEventListener('click', resetTimer);
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') toggleOverview(false);
+          return;
+        }
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'o' || e.key === 'O') {
+          toggleOverview(true);
+        } else if (e.key === 'n' || e.key === 'N') {
+          toggleNotes();
+        }
+      });
+
+      // Touch swipe navigation
+      let startX = 0;
+      stage.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - startX;
+        if (Math.abs(dx) > 55) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      // Interactive Verdict Reveals (Slide 6)
+      const verdictButtons = Array.from(document.querySelectorAll('[data-verdict-toggle]'));
+      const revealAllVerdictsBtn = document.getElementById('revealAllVerdictsBtn');
+      function setVerdictState(btn, revealed) {
+        const box = btn.nextElementSibling;
+        if (!box) return;
+        box.classList.toggle('revealed', revealed);
+        btn.style.display = revealed ? 'none' : 'block';
+      }
+      verdictButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setVerdictState(btn, true));
+      });
+      let allVerdictsRevealed = false;
+      revealAllVerdictsBtn?.addEventListener('click', () => {
+        allVerdictsRevealed = !allVerdictsRevealed;
+        verdictButtons.forEach((btn) => setVerdictState(btn, allVerdictsRevealed));
+        revealAllVerdictsBtn.textContent = allVerdictsRevealed ? 'Hide Verdicts' : 'Reveal All Verdicts';
+      });
+
+      // Interactive Checklist (Slide 14)
+      const checklistInputs = Array.from(document.querySelectorAll('.checklist-input'));
+      const checklistBadge = document.getElementById('checklistBadge');
+      const checklistBar = document.getElementById('checklistBar');
+      function updateChecklist() {
+        const done = checklistInputs.filter(cb => cb.checked).length;
+        const pct = (done / checklistInputs.length) * 100;
+        checklistBadge.textContent = `${done} / ${checklistInputs.length}`;
+        checklistBar.style.width = `${pct}%`;
+      }
+      checklistInputs.forEach(cb => cb.addEventListener('change', updateChecklist));
+
+      // Interactive Exit Quiz (Slide 14)
+      const quizItems = Array.from(document.querySelectorAll('.quiz-item'));
+      const quizScore = document.getElementById('quizScore');
+      function updateQuizScore() {
+        const correctCount = quizItems.filter(item => item.dataset.correct === 'true').length;
+        quizScore.textContent = `Score: ${correctCount} / ${quizItems.length}`;
+      }
+      quizItems.forEach(item => {
+        const answer = item.dataset.answer;
+        const buttons = Array.from(item.querySelectorAll('.quiz-btn'));
+        const feedback = item.querySelector('.quiz-feedback');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const choice = btn.dataset.choice;
+            const isCorrect = choice === answer;
+            item.dataset.correct = isCorrect ? 'true' : 'false';
+            buttons.forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+            btn.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+            feedback.textContent = isCorrect ? 'Correct!' : `Answer: ${answer === 'true' ? 'True' : 'False'}`;
+            feedback.style.color = isCorrect ? '#0d9488' : '#dc2626';
+            updateQuizScore();
+          });
+        });
+      });
+
+      // Reset Slide 14 button
+      const resetInteractiveBtn = document.getElementById('resetInteractiveBtn');
+      resetInteractiveBtn?.addEventListener('click', () => {
+        checklistInputs.forEach(cb => { cb.checked = false; });
+        updateChecklist();
+        quizItems.forEach(item => {
+          delete item.dataset.correct;
+          item.querySelectorAll('.quiz-btn').forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+          const fb = item.querySelector('.quiz-feedback');
+          if (fb) fb.textContent = '';
+        });
+        updateQuizScore();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
